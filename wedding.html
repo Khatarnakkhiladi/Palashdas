@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding — Palash Das</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#FAF6EE;
+  --bg-alt:#F1E9D8;
+  --bg-raised:#FFFFFF;
+  --ink:#1C1912;
+  --ink-dim:#7A7264;
+  --accent:#C81E3A;
+  --line:rgba(28,25,18,0.12);
+  --line-strong:rgba(28,25,18,0.28);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+}
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  position:relative;
+  padding-top:5px;
+  padding-bottom:5px;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:200;
+  pointer-events:none;
+  opacity:0.035;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.frame-bar{position:fixed;left:0;right:0;height:5px;background:var(--ink);z-index:90;pointer-events:none;}
+.frame-bar.top{top:0;}
+.frame-bar.bottom{bottom:0;}
+
+a{color:inherit;text-decoration:none;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;}
+
+/* NAV */
+header{
+  position:fixed;top:5px;left:0;right:0;z-index:100;
+  background:rgba(250,246,238,0.86);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;max-width:1200px;margin:0 auto;}
+.logo{display:flex;align-items:center;gap:11px;}
+.logo-mark{
+  display:flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border:1.5px solid var(--ink);color:var(--ink);
+  font-family:'Archivo',sans-serif;font-weight:900;font-size:13px;letter-spacing:0.02em;flex-shrink:0;
+}
+.logo-word{font-family:'Archivo',sans-serif;font-weight:700;font-size:16px;letter-spacing:0.08em;color:var(--ink);}
+.logo-word .slash{color:var(--accent);margin:0 1px;font-weight:500;}
+.nav-links{display:flex;gap:36px;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;}
+.nav-links a{color:var(--ink-dim);transition:color 0.2s;position:relative;}
+.nav-links a:hover, .nav-links a:focus-visible{color:var(--ink);}
+.nav-links a.current{color:var(--accent);}
+.nav-links a:focus-visible{outline:1px solid var(--accent);outline-offset:4px;}
+@media (max-width:760px){.nav-links{display:none;}}
+
+/* PAGE HEADER */
+.page-header{
+  padding:150px 32px 70px;
+  border-bottom:1px solid var(--line);
+}
+.breadcrumb{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  color:var(--ink-dim);
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  margin-bottom:22px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:color 0.2s;
+}
+.breadcrumb:hover{color:var(--accent);}
+.page-eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  color:var(--accent);
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+.page-header h1{
+  font-family:'Archivo',sans-serif;
+  font-weight:900;
+  font-size:clamp(52px,10vw,124px);
+  text-transform:uppercase;
+  letter-spacing:-0.02em;
+  line-height:0.95;
+}
+.page-header p{
+  margin-top:22px;
+  max-width:520px;
+  color:var(--ink-dim);
+  font-size:16px;
+}
+
+/* GALLERY */
+.gallery-section{padding:80px 0 120px;}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:220px;
+  grid-auto-flow:dense;
+  gap:2px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+@media (max-width:900px){
+  .gallery-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:200px;}
+  .gallery-tile.big, .gallery-tile.wide{grid-column:span 2;}
+}
+@media (max-width:560px){
+  .gallery-grid{grid-template-columns:1fr; grid-auto-rows:260px;}
+  .gallery-tile.big, .gallery-tile.wide, .gallery-tile.tall{grid-column:span 1; grid-row:span 1;}
+}
+
+.gallery-tile{
+  position:relative;
+  background:var(--ink);
+  overflow:hidden;
+  cursor:zoom-in;
+  grid-column:span 1;
+  grid-row:span 1;
+}
+.gallery-tile.wide{grid-column:span 2;}
+.gallery-tile.tall{grid-row:span 2;}
+.gallery-tile.big{grid-column:span 2;grid-row:span 2;}
+
+.gallery-tile img{
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:grayscale(35%) contrast(1.05) brightness(0.95);
+  transition:filter 0.5s ease, transform 0.6s ease;
+}
+.gallery-tile:hover img{filter:grayscale(0%) contrast(1.05) brightness(1); transform:scale(1.05);}
+
+.gallery-tile-num{
+  position:absolute;
+  top:12px;left:14px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  color:rgba(250,246,238,0.85);
+  letter-spacing:0.06em;
+  z-index:2;
+}
+
+.gallery-tile-expand{
+  position:absolute;
+  bottom:12px;right:12px;
+  width:30px;height:30px;
+  border:1.5px solid rgba(250,246,238,0.6);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;
+  font-size:14px;
+  z-index:2;
+  transition:all 0.2s;
+}
+.gallery-tile:hover .gallery-tile-expand{
+  border-color:var(--accent);
+  background:var(--accent);
+}
+
+/* LIGHTBOX */
+.lightbox{
+  position:fixed;
+  inset:0;
+  z-index:300;
+  background:rgba(20,18,14,0.96);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity 0.3s ease;
+  padding:40px;
+}
+.lightbox.open{opacity:1; visibility:visible;}
+
+.lightbox-frame{
+  position:relative;
+  max-width:90vw;
+  max-height:85vh;
+  overflow:hidden;
+}
+.lightbox-frame img{
+  display:block;
+  max-width:90vw;
+  max-height:85vh;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  cursor:zoom-in;
+  transition:transform 0.35s cubic-bezier(.2,.8,.2,1);
+  transform:scale(1);
+}
+.lightbox-frame img.zoomed{
+  cursor:zoom-out;
+  transform:scale(1.9);
+}
+
+.lightbox-close{
+  position:absolute;
+  top:24px;right:32px;
+  width:44px;height:44px;
+  border:1.5px solid rgba(250,246,238,0.4);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--bg);
+  font-size:20px;
+  cursor:pointer;
+  background:transparent;
+  transition:all 0.2s;
+  z-index:2;
+}
+.lightbox-close:hover{border-color:var(--accent); background:var(--accent);}
+
+.lightbox-nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:48px;height:48px;
+  border:1.5px solid rgba(250,246,238,0.3);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--bg);
+  font-size:18px;
+  cursor:pointer;
+  background:rgba(20,18,14,0.4);
+  transition:all 0.2s;
+}
+.lightbox-nav:hover{border-color:var(--accent); background:var(--accent);}
+.lightbox-nav.prev{left:24px;}
+.lightbox-nav.next{right:24px;}
+
+.lightbox-caption{
+  position:absolute;
+  bottom:24px;left:50%;
+  transform:translateX(-50%);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  color:rgba(250,246,238,0.7);
+  letter-spacing:0.06em;
+  text-align:center;
+}
+
+@media (max-width:700px){
+  .lightbox-nav{width:38px;height:38px;font-size:15px;}
+  .lightbox-nav.prev{left:10px;}
+  .lightbox-nav.next{right:10px;}
+  .lightbox-close{top:14px;right:14px;width:38px;height:38px;}
+}
+
+/* FOOTER */
+footer{
+  padding:32px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;color:var(--ink-dim);letter-spacing:0.05em;
+  flex-wrap:wrap;gap:12px;max-width:1200px;margin:0 auto;background:var(--bg);
+  border-top:1px solid var(--line);
+}
+
+/* 3D click effects (shared) */
+.fx-tilt{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform 0.28s cubic-bezier(.22,.9,.32,1.28);will-change:transform;}
+.fx-ripple{
+  position:absolute;width:14px;height:14px;margin-left:-7px;margin-top:-7px;border-radius:50%;
+  background:radial-gradient(circle, rgba(200,30,58,0.5) 0%, rgba(200,30,58,0.15) 60%, transparent 100%);
+  pointer-events:none;z-index:5;transform:scale(0) rotateX(0deg);
+  animation:fxRippleAnim 0.65s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes fxRippleAnim{ to{ transform:scale(22) rotateX(25deg); opacity:0; } }
+.fx-pop{display:inline-block;transform-style:preserve-3d;}
+.fx-pop.fx-popping{animation:fxPopAnim 0.38s cubic-bezier(.22,.9,.32,1.3);}
+@keyframes fxPopAnim{
+  0%{transform:perspective(400px) scale(1) rotateX(0deg);}
+  45%{transform:perspective(400px) scale(1.14) rotateX(14deg) translateY(-2px);}
+  100%{transform:perspective(400px) scale(1) rotateX(0deg);}
+}
+@media (prefers-reduced-motion: reduce){
+  .fx-ripple{display:none;}
+  .fx-tilt{transition:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="frame-bar top"></div>
+<div class="frame-bar bottom"></div>
+
+<header>
+  <nav>
+    <a href="index.html" class="logo">
+      <span class="logo-mark">PD</span>
+      <span class="logo-word">PALASH<span class="slash">/</span>DAS</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="current">← Home</a>
+    </div>
+  </nav>
+</header>
+
+<section class="page-header">
+  <a href="index.html#work" class="breadcrumb">← Back to Work</a>
+  <div class="page-eyebrow">Selected Work / 01</div>
+  <h1>Wedding</h1>
+  <p>Full-day coverage — from getting-ready to the last dance. A mix of documentary moments and directed portraits, photo and film, shot the same day.</p>
+</section>
+
+<section class="gallery-section">
+  <div class="wrap">
+    <div class="gallery-grid" id="galleryGrid">
+
+      <div class="gallery-tile big">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1000&h=1000&fit=crop&q=70" alt="Bride and groom during ceremony">
+        <span class="gallery-tile-num">01</span>
+        <span class="gallery-tile-expand">⤢</span>
+      </div>
+
+      <div class="gallery-tile">
+        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700&h=700&fit=crop&q=70" alt="Wedding rings close up">
+        <span class="gallery-tile-num">02</span>
+        <span class="gallery-tile-expand">⤢</span>
+      </div>
+
+      <div class="gallery-tile tall">
+        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=700&h=1000&fit=crop&q=70" alt="Bride portrait in dress">
+        <span class="gallery-tile-num">03</span>
+        <span class="gallery-tile-expand">⤢</span>
+      </div>
+
+      <div class="gallery-tile">
+        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=700&h=700&fit=crop&q=70" alt="Wedding couple candid moment">
+        <span class="gallery-tile-num">04</span>
+        <span class="gallery-tile-expand">⤢</span>
+      </div>
+
+      <div class="gallery-tile wide">
+        <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1000&h=700&fit=crop&q=70" alt="Wedding reception table setting">
+        <span class="gallery-tile-num">05</span>
+        <span class="gallery-tile-expand">⤢</span>
+      </div>
+
+      <div class="gallery-tile">
+        <img src="https://images.unsplash.com/photo-1470549638415-0a0755be0619?w=700&h=700&fit=crop&q=70" alt="Bride and groom first dance">
+        <span class="gallery-tile-num">06</span>
+        <span class="gallery-tile-expand">⤢</span>
+      </div>
+
+      <div class="gallery-tile">
+        <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=700&h=700&fit=crop&q=70" alt="Wedding bouquet detail">
+        <span class="gallery-tile-num">07</span>
+        <span class="gallery-tile-expand">⤢</span>
+      </div>
+
+      <div class="gallery-tile tall">
+        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=700&h=1000&fit=crop&q=70" alt="Groom getting ready">
+        <span class="gallery-tile-num">08</span>
+        <span class="gallery-tile-expand">⤢</span>
+      </div>
+
+      <div class="gallery-tile">
+        <img src="https://images.unsplash.com/photo-1550005809-91ad75fb315f?w=700&h=700&fit=crop&q=70" alt="Wedding guests celebrating">
+        <span class="gallery-tile-num">09</span>
+        <span class="gallery-tile-expand">⤢</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>&copy; 2026 Palash Das. All frames reserved.</span>
+  <a href="index.html#contact" class="mono">Get in touch →</a>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+  <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous photo">←</button>
+  <div class="lightbox-frame">
+    <img id="lightboxImg" src="" alt="">
+  </div>
+  <button class="lightbox-nav next" id="lightboxNext" aria-label="Next photo">→</button>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+// Gallery lightbox with click-to-zoom
+const tiles = Array.from(document.querySelectorAll('.gallery-tile'));
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+let currentIndex = 0;
+
+function openLightbox(index){
+  currentIndex = index;
+  const img = tiles[index].querySelector('img');
+  lightboxImg.src = img.src.split('&fit=')[0].replace(/w=\d+&h=\d+&/, '') + '&fit=max&q=85';
+  lightboxImg.alt = img.alt;
+  lightboxImg.classList.remove('zoomed');
+  lightboxCaption.textContent = img.alt + ' — ' + String(index+1).padStart(2,'0') + ' / ' + String(tiles.length).padStart(2,'0');
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  lightboxImg.classList.remove('zoomed');
+  document.body.style.overflow = '';
+}
+function showRelative(delta){
+  currentIndex = (currentIndex + delta + tiles.length) % tiles.length;
+  openLightbox(currentIndex);
+}
+
+tiles.forEach((tile, i) => {
+  tile.addEventListener('click', () => openLightbox(i));
+});
+
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+document.getElementById('lightboxPrev').addEventListener('click', (e) => { e.stopPropagation(); showRelative(-1); });
+document.getElementById('lightboxNext').addEventListener('click', (e) => { e.stopPropagation(); showRelative(1); });
+
+lightbox.addEventListener('click', (e) => {
+  if(e.target === lightbox){ closeLightbox(); }
+});
+
+lightboxImg.addEventListener('click', () => {
+  lightboxImg.classList.toggle('zoomed');
+});
+
+document.addEventListener('keydown', (e) => {
+  if(!lightbox.classList.contains('open')) return;
+  if(e.key === 'Escape') closeLightbox();
+  if(e.key === 'ArrowLeft') showRelative(-1);
+  if(e.key === 'ArrowRight') showRelative(1);
+});
+
+// 3D click effects on nav/footer buttons
+function add3DPop(el){
+  el.classList.add('fx-pop');
+  el.addEventListener('click', function(){
+    el.classList.remove('fx-popping');
+    void el.offsetWidth;
+    el.classList.add('fx-popping');
+  });
+}
+document.querySelectorAll('.nav-links a, .breadcrumb, footer a').forEach(add3DPop);
+
+function add3DTilt(el){
+  el.classList.add('fx-tilt');
+  el.addEventListener('click', function(e){
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const ripple = document.createElement('span');
+    ripple.className = 'fx-ripple';
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+    el.appendChild(ripple);
+    ripple.addEventListener('animationend', () => ripple.remove());
+    const rotX = ((y / rect.height) - 0.5) * -10;
+    const rotY = ((x / rect.width) - 0.5) * 10;
+    el.style.transform = `perspective(700px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(0.98)`;
+    clearTimeout(el._fxTimer);
+    el._fxTimer = setTimeout(() => { el.style.transform = ''; }, 260);
+  });
+}
+document.querySelectorAll('.gallery-tile, .lightbox-close, .lightbox-nav').forEach(add3DTilt);
+</script>
+
+</body>
+</html>
